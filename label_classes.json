@@ -1,0 +1,33 @@
+{
+  "classes": [
+    "Dinas PUPR Kendari",
+    "DLHK (Kebersihan)",
+    "DLHK (Tata Lingkungan)",
+    "PLN & Dishub Kendari"
+  ],
+  "classes_full": [
+    "Dinas Pekerjaan Umum dan Penataan Ruang (PUPR) Kota Kendari",
+    "Dinas Lingkungan Hidup dan Kehutanan (DLHK) Kota Kendari — Bid. Pengelolaan Sampah & Pencemaran",
+    "Dinas Lingkungan Hidup dan Kehutanan (DLHK) Kota Kendari — Bid. Tata Lingkungan & RTH",
+    "PT PLN (Persero) UP3 Kendari (Listrik) & Dinas Perhubungan Kota Kendari (PJU)"
+  ],
+  "label_keys": [
+    "jalan_rusak",
+    "kebersihan_dan_drainase",
+    "taman_penataan_lingkungan",
+    "utilitas_listrik_dan_pju"
+  ],
+  "instansi_map": {
+    "kebersihan_dan_drainase": "DLHK (Kebersihan)",
+    "jalan_rusak": "Dinas PUPR Kendari",
+    "taman_penataan_lingkungan": "DLHK (Tata Lingkungan)",
+    "utilitas_listrik_dan_pju": "PLN & Dishub Kendari"
+  },
+  "instansi_resmi_kendari": {
+    "kebersihan_dan_drainase": "Dinas Lingkungan Hidup dan Kehutanan (DLHK) Kota Kendari — Bid. Pengelolaan Sampah & Pencemaran",
+    "jalan_rusak": "Dinas Pekerjaan Umum dan Penataan Ruang (PUPR) Kota Kendari",
+    "taman_penataan_lingkungan": "Dinas Lingkungan Hidup dan Kehutanan (DLHK) Kota Kendari — Bid. Tata Lingkungan & RTH",
+    "utilitas_listrik_dan_pju": "PT PLN (Persero) UP3 Kendari (Listrik) & Dinas Perhubungan Kota Kendari (PJU)"
+  },
+  "max_len": 30
+}
