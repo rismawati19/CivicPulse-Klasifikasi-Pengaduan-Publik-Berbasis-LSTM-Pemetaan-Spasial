@@ -1,0 +1,172 @@
+:root {
+    color-scheme: light;
+    --canvas: #F7F7F5;
+    --surface: #FFFFFF;
+    --border: #E2E2DF;
+    --border-hover: #94A3B8;
+    --ink: #141517;
+    --muted: #57595E;
+    --navy: #183153;
+    --navy-hover: #0F213A;
+    --green: #14532D;
+    --green-bg: #DCFCE7;
+    --green-border: #BBF7D0;
+    --orange: #7C2D12;
+    --orange-bg: #FFEDD5;
+    --orange-border: #FED7AA;
+    --blue: #1E3A8A;
+    --blue-bg: #DBEAFE;
+    --blue-border: #BFDBFE;
+    --category-road: #dc2626;
+    --category-cleanliness: #ea580c;
+    --category-park: #16a34a;
+    --category-electricity: #d97706;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --mono: "JetBrains Mono", monospace;
+    --heading: "Plus Jakarta Sans", sans-serif;
+    --body: "Inter", sans-serif;
+}
+
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    background: var(--canvas);
+    color: var(--ink);
+    font: 14px/1.55 var(--body);
+}
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 3px solid rgba(24, 49, 83, .4);
+    outline-offset: 2px;
+}
+.technical, time { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    padding: 3px 8px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: #F1F1EF;
+    color: var(--ink);
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.status-pill.verified, .status-pill.complete {
+    color: var(--green);
+    background: var(--green-bg);
+    border-color: var(--green-border);
+}
+.status-pill.pending {
+    color: var(--orange);
+    background: var(--orange-bg);
+    border-color: var(--orange-border);
+}
+.status-pill.progress {
+    color: var(--blue);
+    background: var(--blue-bg);
+    border-color: var(--blue-border);
+}
+
+.flash {
+    padding: 11px 14px;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--navy);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 12px;
+}
+.flash.success, .flash.info {
+    border-color: var(--green-border);
+    border-left-color: #15803D;
+    background: var(--green-bg);
+    color: var(--green);
+}
+.flash.warning {
+    border-color: var(--orange-border);
+    border-left-color: #C2410C;
+    background: var(--orange-bg);
+    color: var(--orange);
+}
+.flash.danger, .flash.error {
+    border-color: #FECACA;
+    border-left-color: #B91C1C;
+    background: #FEF2F2;
+    color: #7F1D1D;
+}
+
+.button {
+    min-height: 42px;
+    padding: 8px 13px;
+    border: 1px solid var(--navy);
+    border-radius: 6px;
+    background: var(--navy);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 220ms ease, transform 260ms var(--ease-out), border-color 220ms ease;
+}
+.button:hover { background: var(--navy-hover); border-color: var(--navy-hover); }
+.button:active { transform: scale(.985); }
+.button:disabled { cursor: wait; opacity: .7; }
+.button.secondary { background: #fff; color: var(--navy); }
+.button.secondary:hover { background: #F1F3F4; }
+.export-csv-button {
+    display: inline-flex;
+    min-height: 30px;
+    align-items: center;
+    border-color: var(--border);
+    font-size: 10px;
+}
+
+.legend-dot[data-category="jalan_rusak"],
+.progress-fill[data-category="jalan_rusak"],
+.fill[data-category="jalan_rusak"],
+.marker-dot--jalan-rusak { background-color: var(--category-road); }
+.legend-dot[data-category="kebersihan_dan_drainase"],
+.progress-fill[data-category="kebersihan_dan_drainase"],
+.fill[data-category="kebersihan_dan_drainase"],
+.marker-dot--cleanliness { background-color: var(--category-cleanliness); }
+.legend-dot[data-category="taman_penataan_lingkungan"],
+.progress-fill[data-category="taman_penataan_lingkungan"],
+.fill[data-category="taman_penataan_lingkungan"],
+.marker-dot--park { background-color: var(--category-park); }
+.legend-dot[data-category="utilitas_listrik_dan_pju"],
+.progress-fill[data-category="utilitas_listrik_dan_pju"],
+.fill[data-category="utilitas_listrik_dan_pju"],
+.marker-dot--electricity { background-color: var(--category-electricity); }
+.marker-dot--default { background-color: var(--navy); }
+
+.popup-map-link {
+    display: block;
+    margin-top: 8px;
+    color: var(--navy);
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.skeleton-shimmer {
+    background: linear-gradient(90deg, #ECECE8 0%, #F7F7F5 50%, #ECECE8 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s infinite linear;
+}
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+@media (hover: none) {
+    .button:hover { background: var(--navy); border-color: var(--navy); }
+    .button.secondary:hover { background: #fff; }
+}
